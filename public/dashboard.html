@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Food Donation Dashboard</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="container">
+    <h2 id="welcomeText">Dashboard</h2>
+
+    <button onclick="location.href='index.html'">Logout</button>
+
+    <div class="summary-box">
+        <div class="card">
+            <h3>Total Donations</h3>
+            <p id="totalDonations">0</p>
+        </div>
+
+        <div class="card">
+            <h3>Available</h3>
+            <p id="availableDonations">0</p>
+        </div>
+
+        <div class="card">
+            <h3>Claimed</h3>
+            <p id="claimedDonations">0</p>
+        </div>
+    </div>
+
+    <div id="donorSection" class="hidden">
+        <h3>Post Donation</h3>
+
+        <input type="text" id="foodItem" placeholder="Food Item">
+        <input type="text" id="qty" placeholder="Quantity">
+
+        <select id="foodType">
+            <option value="">Select Food Type</option>
+            <option value="Veg">Veg</option>
+            <option value="Non-Veg">Non-Veg</option>
+        </select>
+
+        <input type="date" id="expiry">
+        <input type="text" id="contact" placeholder="Contact Number">
+        <input type="time" id="pickupTime">
+        <textarea id="addr" placeholder="Pickup Address"></textarea>
+
+        <button onclick="postDonation()">Post Donation</button>
+    </div>
+
+    <div id="ngoSection">
+        <h3>Available Food</h3>
+
+        <input type="text" id="searchFood" placeholder="Search food or location..." onkeyup="loadDonations()">
+
+        <select id="statusFilter" onchange="loadDonations()">
+            <option value="">All Status</option>
+            <option value="Available">Available</option>
+            <option value="Claimed">Claimed</option>
+        </select>
+
+        <div id="donationList"></div>
+    </div>
+</div>
+
+<script src="script.js"></script>
+<script>
+    window.onload = initDashboard;
+</script>
+
+</body>
+</html>

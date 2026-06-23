@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Register - FoodShare</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <h2>Create Account</h2>
+        <input type="text" id="regName" placeholder="Full Name" required>
+        <input type="email" id="regEmail" placeholder="Email Address" required>
+        <input type="password" id="regPass" placeholder="Create Password" required>
+        
+        <label for="regRole">Register as:</label>
+        <select id="regRole">
+            <option value="donor">Donor (Individual/Restaurant)</option>
+            <option value="ngo">NGO (Recipient)</option>
+            <option value="volunteer">Volunteer (Delivery)</option>
+         </select>
+        
+        <button onclick="register()">Create Account</button>
+        <p>Already have an account? <a href="index.html">Login here</a></p>
+    </div>
+    <script src="script.js"></script>
+</body>
+</html>
